@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine? 💕</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8, #f9a8d4);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .heart {
+      animation: float 4s ease-in-out infinite;
+      position: absolute;
+      opacity: 0.3;
+      font-size: 2rem;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts"></div>
+
+<!-- Screen 1 -->
+<div id="s1" class="screen">
+  <div class="text-center space-y-6">
+    <div class="text-8xl animate-pulse">💕</div>
+    <h1 class="font-dancing text-6xl text-pink-600">Will you be my Valentine?</h1>
+    <div class="space-x-4">
+      <button onclick="yes()" class="bg-pink-500 text-white px-10 py-3 rounded-full text-lg">💖 Yes</button>
+      <button onclick="no1()" class="bg-gray-300 px-10 py-3 rounded-full text-lg">❌ No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 2 -->
+<div id="s2" class="screen hidden">
+  <div class="text-center space-y-6">
+    <div class="text-7xl">😱</div>
+    <h1 class="font-dancing text-5xl text-pink-600">How dare you click NO 😭</h1>
+    <button onclick="yes()" class="bg-pink-500 text-white px-10 py-3 rounded-full text-lg">Okay Yes 💕</button>
+  </div>
+</div>
+
+<!-- Screen 3 -->
+<div id="s3" class="screen hidden">
+  <div class="text-center space-y-6">
+    <div class="text-7xl">🎉</div>
+    <h1 class="font-dancing text-5xl text-pink-600">I knew it 😚</h1>
+    <p class="font-dancing text-3xl text-pink-500">Naniii 💕</p>
+    <button onclick="showSurprise()" class="bg-pink-500 text-white px-10 py-3 rounded-full text-lg">
+      See Surprises 💌
+    </button>
+  </div>
+</div>
+
+<!-- Screen 4 -->
+<div id="s4" class="screen hidden overflow-auto">
+  <div class="text-center space-y-8 p-6">
+    <h1 class="font-dancing text-5xl text-pink-600">My Special Surprises 💖</h1>
+
+    <div class="grid grid-cols-2 gap-6">
+      <button onclick="openBox('💖 When did you first like me?')" class="p-6 bg-white rounded-xl shadow">💌 Question</button>
+      <button onclick="openBox('🎵 Perfect – Ed Sheeran')" class="p-6 bg-white rounded-xl shadow">🎵 Song</button>
+      <button onclick="openBox('💌 I love you more than words can say…')" class="p-6 bg-white rounded-xl shadow">💌 Letter</button>
+      <button onclick="openBox('✈️ Anywhere with you 😚')" class="p-6 bg-white rounded-xl shadow">✈️ Places</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
+  <div class="bg-pink-100 p-6 rounded-2xl max-w-md text-center">
+    <p id="modalText" class="text-pink-700 text-lg"></p>
+    <button onclick="closeBox()" class="mt-4 bg-pink-500 text-white px-6 py-2 rounded-full">Close 💕</button>
+  </div>
+</div>
+
+<script>
+  function hideAll() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  }
+
+  function yes() {
+    hideAll();
+    document.getElementById('s3').classList.remove('hidden');
+  }
+
+  function no1() {
+    hideAll();
+    document.getElementById('s2').classList.remove('hidden');
+  }
+
+  function showSurprise() {
+    hideAll();
+    document.getElementById('s4').classList.remove('hidden');
+  }
+
+  function openBox(text) {
+    document.getElementById('modalText').innerText = text;
+    document.getElementById('modal').classList.remove('hidden');
+  }
+
+  function closeBox() {
+    document.getElementById('modal').classList.add('hidden');
+  }
+
+  // floating hearts
+  const hearts = ['💖','💕','💗','💝','❤️'];
+  const container = document.getElementById('hearts');
+  for(let i=0;i<12;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+'%';
+    h.style.top=Math.random()*100+'%';
+    h.style.animationDelay=Math.random()*3+'s';
+    container.appendChild(h);
+  }
+</script>
+
+</body>
+</html>
